@@ -1,4 +1,4 @@
-[gd_resource type="Theme" format=3]
+[gd_resource type="Theme" format=3 uid="uid://can0rcsp847s8"]
 
 [sub_resource type="StyleBoxFlat" id="btn_hover"]
 content_margin_left = 16.0

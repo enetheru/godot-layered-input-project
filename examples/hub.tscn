@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dwsg3udkf1yq"]
 
-[ext_resource type="Script" path="res://examples/hub.gd" id="1_script"]
-[ext_resource type="Theme" path="res://examples/example_theme.tres" id="2_theme"]
+[ext_resource type="Script" uid="uid://cml0gwrfdvfc6" path="res://examples/hub.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://can0rcsp847s8" path="res://examples/example_theme.tres" id="2_theme"]
 
 [node name="Hub" type="Control" unique_id=888961322]
 layout_mode = 3

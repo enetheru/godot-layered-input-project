@@ -4,11 +4,8 @@ extends TR_Case
 
 ## Records, walks, and the viewport host shared by the responder-tree cases.
 
-const NEEDS_TREE: bool = true
-
-
-const ResponderScript = preload( "../../addons/enetheru.layered-input/systems/responder.gd" )
-const ResponderTreeScript = preload( "../../addons/enetheru.layered-input/systems/responder_tree.gd" )
+const ResponderScript = preload( "res://addons/enetheru.layered-input/systems/responder.gd" )
+const ResponderTreeScript = preload( "res://addons/enetheru.layered-input/systems/responder_tree.gd" )
 
 const INPUT_WALK:StringName = &"input_walk"
 const SHORTCUT_WALK:StringName = &"shortcut_input_walk"
@@ -155,5 +152,5 @@ func _make_host() -> void:
 	made.handle_input_locally = true
 	made.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	made.process_mode = Node.PROCESS_MODE_ALWAYS
-	session.tree.root.add_child( made )
+	session.scene_tree.root.add_child( made )
 	host = made
