@@ -36,7 +36,8 @@ func _run_test() -> int:
 		return session.runcode
 	var engine_events:Array[InputEvent] = []
 	engine_events.assign( InputMap.action_get_events( _name ) )
-	var table_events:Array[InputEvent] = tree.effective_map.get_action_events( _name )
+	var table_row:InputAction = tree.effective_map.actions.get( _name )
+	var table_events:Array[InputEvent] = table_row.events if table_row != null else []
 	session.TEST_EQ( KEY_J, _engine_keycode( &"li_jump" ), "layer jump" )
 	session.TEST_TRUE( not engine_events.is_empty(), "engine still has the baseline name" )
 	session.TEST_TRUE( engine_events[0] == _live, "engine keeps the baseline event" )
@@ -46,7 +47,7 @@ func _run_test() -> int:
 
 
 func _baseline_name() -> StringName:
-	for action_name:StringName in CustomInputMap.engine_baseline().get_action_names():
+	for action_name:StringName in CustomInputMap.engine_baseline().actions:
 		if action_name == &"li_jump":
 			continue
 		var events:Array[InputEvent] = []

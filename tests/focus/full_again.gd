@@ -22,12 +22,12 @@ func _run_test() -> int:
 	var on_rebuilt := func() -> void:
 		hits[0] += 1
 	var _bound:Error = tree.rebuild_finished.connect( on_rebuilt ) as Error
-	var stock_name:StringName = _snapshot.get_action_names()[0]
+	var stock_name:StringName = _snapshot.actions.keys()[0]
 	tree.request_rebuild()
 	await tree.until_rebuilt()
 
 	var table:CustomInputMap = tree.effective_map
 	session.TEST_EQ( 1, hits[0], "one full rebuild" )
 	session.TEST_EQ( KEY_A, _keycode_of( table, &"li_focus_attack" ), "layer key stays" )
-	session.TEST_TRUE( table.has_action( stock_name ), "stock name stays" )
+	session.TEST_TRUE( table.actions.has( stock_name ), "stock name stays" )
 	return session.runcode

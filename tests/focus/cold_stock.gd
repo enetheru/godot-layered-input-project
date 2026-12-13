@@ -16,12 +16,12 @@ func _run_test() -> int:
 	await tree.until_rebuilt()
 
 	var table:CustomInputMap = tree.effective_map
-	var stock:Array[StringName] = _snapshot.get_action_names()
+	var stock:Array[StringName] = _snapshot.actions.keys()
 	session.TEST_TRUE( stock.size() > 1, "stock table" )
 	if stock.size() <= 1:
 		return session.runcode
 
-	session.TEST_TRUE( table.has_action( stock[0] ), "stock name stays" )
+	session.TEST_TRUE( table.actions.has( stock[0] ), "stock name stays" )
 	session.TEST_EQ( KEY_A, _keycode_of( table, &"li_focus_attack" ), "layer key" )
-	session.TEST_EQ( stock.size() + 1, table.get_action_names().size(), "stock plus the layer" )
+	session.TEST_EQ( stock.size() + 1, table.actions.size(), "stock plus the layer" )
 	return session.runcode

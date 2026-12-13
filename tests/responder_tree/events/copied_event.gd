@@ -30,7 +30,8 @@ func _setup() -> int:
 
 
 func _run_test() -> int:
-	var source:Array[InputEvent] = _map.get_action_events( &"li_jump" )
+	var source_row:InputAction = _map.actions.get( &"li_jump" )
+	var source:Array[InputEvent] = source_row.events if source_row != null else []
 	session.TEST_TRUE( _first != source[0], "engine event is a copy" )
 	session.TEST_EQ( KEY_J, _engine_keycode( &"li_jump" ), "first jump" )
 
@@ -40,7 +41,7 @@ func _run_test() -> int:
 	second.assign( InputMap.action_get_events( &"li_jump" ) )
 	session.TEST_TRUE( second[0] == _first, "second rebuild keeps the copy" )
 
-	var row:InputAction = _map.get_action( &"li_jump" )
+	var row:InputAction = _map.actions.get( &"li_jump" )
 	var next:Array[InputEvent] = [_key( KEY_K )]
 	row.events = next
 	tree.request_rebuild()

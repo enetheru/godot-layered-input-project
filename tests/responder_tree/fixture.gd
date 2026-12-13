@@ -65,7 +65,8 @@ func _placeholder_map( action:StringName ) -> CustomInputMap:
 func _keycode_of( map:CustomInputMap, action:StringName ) -> Key:
 	if not is_instance_valid( map ):
 		return KEY_NONE
-	var events:Array[InputEvent] = map.get_action_events( action )
+	var row:InputAction = map.actions.get( action )
+	var events:Array[InputEvent] = row.events if row != null else []
 	if events.is_empty():
 		return KEY_NONE
 	var first:InputEvent = events[0]
@@ -98,7 +99,7 @@ func _restore( snapshot:CustomInputMap ) -> void:
 	if not is_instance_valid( snapshot ):
 		return
 	for action_name:StringName in InputMap.get_actions():
-		if not snapshot.has_action( action_name ):
+		if not snapshot.actions.has( action_name ):
 			InputMap.erase_action( action_name )
 	snapshot.apply_to_engine()
 

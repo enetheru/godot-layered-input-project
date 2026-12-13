@@ -106,7 +106,7 @@ class MapRestore:
 		if not is_instance_valid( snapshot ):
 			return
 		for action_name:StringName in InputMap.get_actions():
-			if not snapshot.has_action( action_name ):
+			if not snapshot.actions.has( action_name ):
 				InputMap.erase_action( action_name )
 		snapshot.apply_to_engine()
 
@@ -187,7 +187,7 @@ static func BM_ResponderTreeRebuild( state:State ) -> void:
 			fx.free_tree()
 		return
 	var tail:StringName = StringName( "li_%d" % ( count - 1 ) )
-	if not built.has_action( tail ):
+	if not built.actions.has( tail ):
 		state.SkipWithError( "rebuild did not keep %s" % tail )
 		fx.free_tree()
 		return

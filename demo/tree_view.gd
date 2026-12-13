@@ -455,7 +455,7 @@ func _actions_with_key(
 			code:Key,
 			layers:Array[Object] ) -> Array[StringName]:
 	var found:Array[StringName] = []
-	for action:StringName in effective.get_action_names():
+	for action:StringName in effective.actions:
 		if _map_has_key( effective, action, code ):
 			found.append( action )
 	return _sort_by_keeper( found, layers )
@@ -479,7 +479,7 @@ func _sort_by_keeper( actions:Array[StringName], layers:Array[Object] ) -> Array
 func _keeper_name( action:StringName, layers:Array[Object] ) -> String:
 	for record:Object in layers:
 		var map:CustomInputMap = _record_map( record )
-		if map != null and map.has_action( action ):
+		if map != null and map.actions.has( action ):
 			return _indexed_name( record )
 	return "baseline"
 
@@ -488,7 +488,7 @@ func _keeper_index( action:StringName, layers:Array[Object] ) -> int:
 	var index:int = 0
 	for record:Object in layers:
 		var map:CustomInputMap = _record_map( record )
-		if map != null and map.has_action( action ):
+		if map != null and map.actions.has( action ):
 			var at:int = _input_index( record )
 			if at >= 0:
 				return at
@@ -498,7 +498,9 @@ func _keeper_index( action:StringName, layers:Array[Object] ) -> int:
 
 
 func _map_has_key( map:CustomInputMap, action:StringName, code:Key ) -> bool:
-	for event:InputEvent in map.get_action_events( action ):
+	var keyed:InputAction = map.actions.get( action )
+	var keyed_events:Array[InputEvent] = keyed.events if keyed != null else []
+	for event:InputEvent in keyed_events:
 		if event is InputEventKey:
 			var key:InputEventKey = event as InputEventKey
 			var got:Key = key.physical_keycode
@@ -692,7 +694,7 @@ func _card_detail( font:Font, record:Object, width:float ) -> String:
 	var map:CustomInputMap = _record_map( record )
 	var map_text:String = "no map"
 	if map != null:
-		var names:Array[StringName] = map.get_action_names()
+		var names:Array[StringName] = map.actions.keys()
 		if names.size() > 6:
 			map_text = "stock map · %d actions" % names.size()
 		elif names.size() > 3:
@@ -769,7 +771,7 @@ func _name_row(
 	var _added:bool = false
 	for record:Object in layers:
 		var map:CustomInputMap = _record_map( record )
-		if map == null or not map.has_action( action ):
+		if map == null or not map.actions.has( action ):
 			continue
 		var who:String = _indexed_name( record )
 		var events:String = _events_label( map, action )
@@ -780,7 +782,7 @@ func _name_row(
 			_added = parts.append( "%s %s lost" % [ who, events ] )
 
 	if parts.is_empty():
-		if effective != null and effective.has_action( action ):
+		if effective != null and effective.actions.has( action ):
 			return "%s  baseline %s" % [ action, _events_label( effective, action ) ]
 		return "%s  (absent)" % action
 
@@ -788,7 +790,8 @@ func _name_row(
 
 
 func _events_label( map:CustomInputMap, action:StringName, limit:int = 3 ) -> String:
-	var events:Array[InputEvent] = map.get_action_events( action )
+	var labeled:InputAction = map.actions.get( action )
+	var events:Array[InputEvent] = labeled.events if labeled != null else []
 	if events.is_empty():
 		return "(none)"
 
@@ -828,11 +831,11 @@ func _baseline_count( layers:Array[Object], effective:CustomInputMap ) -> int:
 		var map:CustomInputMap = _record_map( record )
 		if map == null:
 			continue
-		for action:StringName in map.get_action_names():
+		for action:StringName in map.actions:
 			written[action] = true
 
 	var extra:int = 0
-	for action:StringName in effective.get_action_names():
+	for action:StringName in effective.actions:
 		if not written.has( action ):
 			extra += 1
 	return extra

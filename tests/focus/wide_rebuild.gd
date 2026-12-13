@@ -32,12 +32,12 @@ func _run_test() -> int:
 	var on_rebuilt := func() -> void:
 		hits[0] += 1
 	var _bound:Error = tree.rebuild_finished.connect( on_rebuilt ) as Error
-	var before:int = tree.effective_map.get_action_names().size()
+	var before:int = tree.effective_map.actions.size()
 	tree.request_rebuild()
 	await tree.until_rebuilt()
 
 	var walk:Array = tree.get( UNHANDLED_WALK )
 	session.TEST_EQ( 1, hits[0], "one full rebuild" )
 	session.TEST_EQ( WIDE_COUNT, walk.size(), "wide walk stays" )
-	session.TEST_EQ( before, tree.effective_map.get_action_names().size(), "stock table stays" )
+	session.TEST_EQ( before, tree.effective_map.actions.size(), "stock table stays" )
 	return session.runcode

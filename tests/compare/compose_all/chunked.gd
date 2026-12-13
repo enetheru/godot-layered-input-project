@@ -55,8 +55,8 @@ func _run_test() -> int:
 		return ERR_UNCONFIGURED
 
 	_layer = Plan.layer_map()
-	_layer_names = _layer.get_action_names()
-	_baseline_names = _baseline.get_action_names()
+	_layer_names = _layer.actions.keys()
+	_baseline_names = _baseline.actions.keys()
 	_table = CustomInputMap.new()
 	_claimed = {}
 	_dirty = {}
@@ -102,7 +102,7 @@ func _project_chunk( names:Array[StringName], source:CustomInputMap, share:bool 
 		if _claimed.has( action_name ):
 			continue
 		_claimed[ action_name ] = true
-		if _table.project_action( action_name, source.get_action( action_name ), share ):
+		if _table.project_action( action_name, source.actions[action_name], share, true ):
 			_dirty[ action_name ] = true
 	if _index < names.size():
 		return
@@ -111,7 +111,9 @@ func _project_chunk( names:Array[StringName], source:CustomInputMap, share:bool 
 
 
 func _release_unclaimed() -> void:
-	var present:Array[StringName] = _table.get_action_names()
+	if _table.actions.size() == _claimed.size():
+		return
+	var present:Array[StringName] = _table.actions.keys()
 	for action_name:StringName in present:
 		if _claimed.has( action_name ):
 			continue
@@ -120,17 +122,18 @@ func _release_unclaimed() -> void:
 
 
 func _expect( table:CustomInputMap ) -> void:
-	var stock:Array[StringName] = _baseline.get_action_names()
+	var stock:Array[StringName] = _baseline.actions.keys()
 	session.TEST_TRUE( stock.size() > 1, "stock table" )
 	if stock.size() <= 1:
 		return
-	session.TEST_TRUE( table.has_action( stock[0] ), "stock name stays" )
+	session.TEST_TRUE( table.actions.has( stock[0] ), "stock name stays" )
 	session.TEST_EQ( KEY_A, _keycode_of( table, Plan.ACTION ), "layer key" )
-	session.TEST_EQ( stock.size() + 1, table.get_action_names().size(), "stock plus the layer" )
+	session.TEST_EQ( stock.size() + 1, table.actions.size(), "stock plus the layer" )
 
 
 func _keycode_of( table:CustomInputMap, action:StringName ) -> Key:
-	var events:Array[InputEvent] = table.get_action_events( action )
+	var row:InputAction = table.actions.get( action )
+	var events:Array[InputEvent] = row.events if row != null else []
 	if events.is_empty():
 		return KEY_NONE
 	var first:InputEvent = events[0]

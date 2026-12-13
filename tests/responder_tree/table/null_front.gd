@@ -31,8 +31,8 @@ func _setup() -> int:
 
 func _run_test() -> int:
 	var table:CustomInputMap = tree.effective_map
-	session.TEST_TRUE( table.has_action( &"li_jump" ), "table reserves jump" )
-	session.TEST_TRUE( table.get_action( &"li_jump" ) == null, "table jump placeholder" )
+	session.TEST_TRUE( table.actions.has( &"li_jump" ), "table reserves jump" )
+	session.TEST_TRUE( table.actions.get( &"li_jump" ) == null, "table jump placeholder" )
 	session.TEST_EQ( KEY_A, _keycode_of( table, &"li_attack" ), "root attack" )
 	session.TEST_TRUE( InputMap.has_action( &"li_jump" ), "engine reserves jump" )
 	session.TEST_EQ( 0, InputMap.action_get_events( &"li_jump" ).size(), "engine jump clear" )

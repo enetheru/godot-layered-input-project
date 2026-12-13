@@ -29,8 +29,8 @@ func _setup() -> int:
 
 func _run_test() -> int:
 	var table:CustomInputMap = tree.effective_map
-	session.TEST_TRUE( table.has_action( &"li_play" ), "child play" )
+	session.TEST_TRUE( table.actions.has( &"li_play" ), "child play" )
 	session.TEST_EQ( KEY_P, _keycode_of( table, &"li_play" ), "play key" )
-	session.TEST_FALSE( table.has_action( &"li_menu" ), "parent menu stays out" )
+	session.TEST_FALSE( table.actions.has( &"li_menu" ), "parent menu stays out" )
 	session.TEST_EQ( KEY_A, _keycode_of( table, &"li_attack" ), "root attack" )
 	return session.runcode
