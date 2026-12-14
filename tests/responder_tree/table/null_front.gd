@@ -24,7 +24,7 @@ func _setup() -> int:
 	_tree( _root_map )
 	var child:RefCounted = _record()
 	child.set( &"input_map", child_map )
-	tree.add_responder( child )
+	tree.root.add_responder( child )
 	await tree.until_rebuilt()
 	return OK
 

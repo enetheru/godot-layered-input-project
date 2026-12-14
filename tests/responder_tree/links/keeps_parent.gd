@@ -23,8 +23,8 @@ func _setup() -> int:
 	_tree()
 	_kept = _record()
 	_other = _record()
-	tree.call( &"add_responder", _kept )
-	tree.call( &"add_responder", _other )
+	tree.root.add_responder( _kept )
+	tree.root.add_responder( _other )
 	_child = _record()
 	_kept.call( &"add_responder", _child )
 	return OK

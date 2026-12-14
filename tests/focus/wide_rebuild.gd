@@ -21,7 +21,7 @@ func _setup() -> int:
 	for _index:int in WIDE_COUNT:
 		var record:RefCounted = _record()
 		record.set( UNHANDLED_SLOT, quiet )
-		tree.call( &"add_responder", record )
+		tree.root.add_responder( record )
 
 	await tree.until_rebuilt()
 	return OK

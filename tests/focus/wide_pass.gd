@@ -41,7 +41,7 @@ func _setup() -> int:
 			_front = record
 		else:
 			record.set( UNHANDLED_SLOT, quiet )
-		tree.call( &"add_responder", record )
+		tree.root.add_responder( record )
 
 	await tree.until_rebuilt()
 	return OK

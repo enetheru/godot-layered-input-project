@@ -22,7 +22,7 @@ func _setup() -> int:
 	_tree( _action_map( &"li_attack", KEY_A ) )
 	_child = _record()
 	_child.set( &"input_map", _action_map( &"li_menu", KEY_M ) )
-	tree.add_responder( _child )
+	tree.root.add_responder( _child )
 	await tree.until_rebuilt()
 	_table = tree.effective_map
 	return OK

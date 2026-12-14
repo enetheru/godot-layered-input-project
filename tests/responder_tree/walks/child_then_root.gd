@@ -24,7 +24,7 @@ func _setup() -> int:
 	_child = _record()
 	_fill( _root, UNHANDLED_SLOT )
 	_fill( _child, UNHANDLED_SLOT )
-	tree.call( &"add_responder", _child )
+	tree.root.add_responder( _child )
 	return OK
 
 

@@ -28,9 +28,9 @@ func _setup() -> int:
 	_play = _record()
 	for record:Object in [_root, _ui, _title_row, _play]:
 		_fill_all( record )
-	tree.call( &"add_responder", _ui )
+	tree.root.add_responder( _ui )
 	_ui.call( &"add_responder", _title_row )
-	tree.call( &"add_responder", _play )
+	tree.root.add_responder( _play )
 	return OK
 
 

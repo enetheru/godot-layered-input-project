@@ -22,7 +22,7 @@ func _setup() -> int:
 	var child:RefCounted = _record()
 	child.set( &"input_map", _action_map( &"li_play", KEY_P ) )
 	parent.call( &"add_responder", child )
-	tree.add_responder( parent )
+	tree.root.add_responder( parent )
 	await tree.until_rebuilt()
 	return OK
 

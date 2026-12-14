@@ -24,7 +24,7 @@ func _run_test() -> int:
 	var child:RefCounted = _record()
 	child.set( &"input_map", _action_map( &"li_menu", KEY_M ) )
 	session.TEST_FALSE( tree.effective_map.actions.has( &"li_menu" ), "waits for add" )
-	tree.add_responder( child )
+	tree.root.add_responder( child )
 	await tree.until_rebuilt()
 
 	var table:CustomInputMap = tree.effective_map

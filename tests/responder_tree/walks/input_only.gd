@@ -21,7 +21,7 @@ func _setup() -> int:
 	_tree()
 	_only = _record()
 	_fill( _only, INPUT_SLOT )
-	tree.call( &"add_responder", _only )
+	tree.root.add_responder( _only )
 	return OK
 
 

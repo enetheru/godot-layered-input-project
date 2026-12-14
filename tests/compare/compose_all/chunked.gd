@@ -117,7 +117,8 @@ func _release_unclaimed() -> void:
 	for action_name:StringName in present:
 		if _claimed.has( action_name ):
 			continue
-		_table.release_action( action_name )
+		@warning_ignore("return_value_discarded")
+		_table.actions.erase( action_name )
 		_dirty[ action_name ] = true
 
 

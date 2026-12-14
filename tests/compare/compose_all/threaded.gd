@@ -83,7 +83,8 @@ func _compose_all() -> void:
 	for action_name:StringName in present:
 		if claimed.has( action_name ):
 			continue
-		_table.release_action( action_name )
+		@warning_ignore("return_value_discarded")
+		_table.actions.erase( action_name )
 		dirty[action_name] = true
 	_compose_finished.emit.call_deferred()
 

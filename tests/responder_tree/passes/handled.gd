@@ -42,7 +42,7 @@ func _run_test() -> int:
 	root.set( UNHANDLED_SLOT, func( _ev:InputEvent ) -> void:
 		back_hits[0] += 1
 	)
-	built.call( &"add_responder", front )
+	tree.root.add_responder( front )
 	built.call( &"dispatch_unhandled_input", viewport, _make_event() )
 
 	session.TEST_EQ( 1, front_hits[0], "handled front" )

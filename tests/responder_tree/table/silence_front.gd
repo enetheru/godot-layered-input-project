@@ -23,7 +23,7 @@ func _setup() -> int:
 	_tree( root_map )
 	_child = _record()
 	_child.set( &"input_map", child_map )
-	tree.add_responder( _child )
+	tree.root.add_responder( _child )
 	await tree.until_rebuilt()
 	return OK
 

@@ -47,10 +47,10 @@ func _run_test() -> int:
 		added.set( UNHANDLED_SLOT, func( _event:InputEvent ) -> void:
 			added_hits[0] += 1
 		)
-		built.call( &"add_responder", added )
+		tree.root.add_responder( added )
 		root.set( UNHANDLED_SLOT, replacement )
 	)
-	built.call( &"add_responder", front )
+	tree.root.add_responder( front )
 
 	built.call( &"dispatch_unhandled_input", viewport, _make_event() )
 	session.TEST_EQ( 0, added_hits[0], "mid-pass added" )

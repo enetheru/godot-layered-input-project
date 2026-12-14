@@ -28,7 +28,7 @@ func _setup() -> int:
 	_child.set( &"input_map", _map )
 	_fill_all( _root )
 	_fill_all( _child )
-	tree.call( &"add_responder", _child )
+	tree.root.add_responder( _child )
 	return OK
 
 
