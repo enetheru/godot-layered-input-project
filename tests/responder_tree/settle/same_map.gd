@@ -25,8 +25,8 @@ func _setup() -> int:
 
 
 func _run_test() -> int:
-	var current:CustomInputMap = tree.root.get( &"input_map" )
-	tree.root.set( &"input_map", current )
+	var current:CustomInputMap = tree.root.input_map
+	tree.root.input_map = current
 	await tree.until_rebuilt()
 	session.TEST_TRUE( is_same( tree.effective_map, _table ), "same table" )
 	return session.runcode

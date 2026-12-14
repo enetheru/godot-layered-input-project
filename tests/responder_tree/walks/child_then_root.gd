@@ -3,8 +3,8 @@ extends "../fixture.gd"
 
 ## The unhandled walk visits the child first and the root second.
 
-var _root:Object
-var _child:RefCounted
+var _root:Responder
+var _child:Responder
 
 
 func _title() -> String:
@@ -20,14 +20,20 @@ func _description() -> String:
 
 func _setup() -> int:
 	_tree()
-	_root = tree.get( &"root" )
-	_child = _record()
-	_fill( _root, UNHANDLED_SLOT )
-	_fill( _child, UNHANDLED_SLOT )
+	_root = tree.root
+	# The root is already on the tree, so this line builds the record the case will link.
+	_child = Responder.new()
+	# A filled callback joins that walk, and the body stays empty because the case only reads membership.
+	_root._unhandled_input = func( _ev:InputEvent ) -> void:
+		pass
+	# A filled callback joins that walk, and the body stays empty because the case only reads membership.
+	_child._unhandled_input = func( _ev:InputEvent ) -> void:
+		pass
 	tree.root.add_responder( _child )
 	return OK
 
 
 func _run_test() -> int:
-	_expect( tree, UNHANDLED_WALK, [_child, _root], "child then root" )
+	var order:Array[Responder] = [_child, _root]
+	_expect_array( tree.unhandled_input_walk, order, "child then root" )
 	return session.runcode

@@ -21,8 +21,10 @@ func _setup() -> int:
 
 
 func _run_test() -> int:
-	var child:RefCounted = _record()
-	child.set( &"input_map", _action_map( &"li_menu", KEY_M ) )
+	# The root is already on the tree, so this line builds the record the case will link.
+	# The root is already on the tree, so this line builds the record the case will link.
+	var child:Responder = Responder.new()
+	child.input_map = _action_map( &"li_menu", KEY_M )
 	session.TEST_FALSE( tree.effective_map.actions.has( &"li_menu" ), "waits for add" )
 	tree.root.add_responder( child )
 	await tree.until_rebuilt()

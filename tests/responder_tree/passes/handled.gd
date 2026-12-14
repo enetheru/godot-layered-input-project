@@ -30,20 +30,18 @@ func _setup() -> int:
 
 func _run_test() -> int:
 	var viewport:SubViewport = host
-	var built:Object = tree
-	var root:Object = built.get( &"root" )
-	var front:RefCounted = _record()
+	var root:Responder = tree.root
+	# The root is already on the tree, so this line builds the record the case will link.
+	var front:Responder = Responder.new()
 	var front_hits:Array[int] = [0]
 	var back_hits:Array[int] = [0]
-	front.set( UNHANDLED_SLOT, func( _ev:InputEvent ) -> void:
+	front._unhandled_input = func( _ev:InputEvent ) -> void:
 		front_hits[0] += 1
 		viewport.set_input_as_handled()
-	)
-	root.set( UNHANDLED_SLOT, func( _ev:InputEvent ) -> void:
+	root._unhandled_input = func( _ev:InputEvent ) -> void:
 		back_hits[0] += 1
-	)
 	tree.root.add_responder( front )
-	built.call( &"dispatch_unhandled_input", viewport, _make_event() )
+	tree.dispatch_unhandled_input( viewport, _make_event() )
 
 	session.TEST_EQ( 1, front_hits[0], "handled front" )
 	session.TEST_EQ( 0, back_hits[0], "handled back" )

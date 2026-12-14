@@ -3,7 +3,7 @@ extends "../fixture.gd"
 
 ## The tree keeps the root it created. That root has no parent.
 
-var _root:Object
+var _root:Responder
 
 
 func _title() -> String:
@@ -19,11 +19,11 @@ func _description() -> String:
 
 func _setup() -> int:
 	_tree()
-	_root = tree.get( &"root" )
+	_root = tree.root
 	return OK
 
 
 func _run_test() -> int:
-	session.TEST_TRUE( tree.get( &"root" ) == _root, "root stays" )
-	session.TEST_TRUE( _root.get( &"parent" ) == null, "root parent" )
+	session.TEST_TRUE( tree.root == _root, "root stays" )
+	session.TEST_TRUE( _root.parent == null, "root parent" )
 	return session.runcode

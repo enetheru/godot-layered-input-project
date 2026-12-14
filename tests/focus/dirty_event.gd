@@ -8,7 +8,19 @@ func _title() -> String:
 
 
 func _description() -> String:
-	return "A new event on one name is written through to the engine."
+	return (
+			"[b]One name, new event.[/b] Setup settles a root map whose only layer row is "
+			+ "[code]li_focus_attack[/code] on [code]A[/code]. "
+			+ "The run replaces that map with the same name on [code]B[/code]. "
+			+ "[code]set_input_map[/code] sees a different map object, collects the name both maps own, and queues a patch of that name."
+			+ "[br][br]"
+			+ "[b]Why this case.[/b] The name is already on the table. "
+			+ "The patch still has to publish the new event, because the event object changed. "
+			+ "The run reads the engine key as well as the table key, so the write through to [code]InputMap[/code] is part of the pass."
+			+ "[br][br]"
+			+ "[b]Locked.[/b] [code]rebuild_finished[/code] fires once. "
+			+ "The table key and the engine key are both [code]B[/code]."
+	)
 
 
 func _setup() -> int:
@@ -19,10 +31,10 @@ func _setup() -> int:
 
 func _run_test() -> int:
 	var hits:Array[int] = [0]
-	var on_rebuilt := func() -> void:
+	var on_rebuilt:Callable = func() -> void:
 		hits[0] += 1
 	var _bound:Error = tree.rebuild_finished.connect( on_rebuilt ) as Error
-	tree.root.set( &"input_map", _action_map( &"li_focus_attack", KEY_B ) )
+	tree.root.input_map = _action_map( &"li_focus_attack", KEY_B )
 	await tree.until_rebuilt()
 
 	var table:CustomInputMap = tree.effective_map

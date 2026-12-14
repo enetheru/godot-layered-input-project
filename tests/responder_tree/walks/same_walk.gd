@@ -3,9 +3,9 @@ extends "../fixture.gd"
 
 ## set_active(true) on an already active record keeps the same walk array and the same records.
 
-var _child:RefCounted
-var _walk:Array
-var _before:Array
+var _child:Responder
+var _walk:Array[Responder]
+var _before:Array[Responder] = []
 
 
 func _title() -> String:
@@ -21,19 +21,24 @@ func _description() -> String:
 
 func _setup() -> int:
 	_tree()
-	var root:Object = tree.get( &"root" )
-	_child = _record()
-	_fill( root, UNHANDLED_SLOT )
-	_fill( _child, UNHANDLED_SLOT )
+	var root:Responder = tree.root
+	# The root is already on the tree, so this line builds the record the case will link.
+	_child = Responder.new()
+	# A filled callback joins that walk, and the body stays empty because the case only reads membership.
+	root._unhandled_input = func( _ev:InputEvent ) -> void:
+		pass
+	# A filled callback joins that walk, and the body stays empty because the case only reads membership.
+	_child._unhandled_input = func( _ev:InputEvent ) -> void:
+		pass
 	tree.root.add_responder( _child )
-	_walk = tree.get( UNHANDLED_WALK )
-	_before = _walk.duplicate()
+	_walk = tree.unhandled_input_walk
+	_before.assign( _walk )
 	return OK
 
 
 func _run_test() -> int:
-	_child.set( &"active", true )
-	var got:Array = tree.get( UNHANDLED_WALK )
+	_child.active = true
+	var got:Array[Responder] = tree.unhandled_input_walk
 	session.TEST_TRUE( is_same( got, _walk ), "same walk array" )
 	_expect_array( got, _before, "same walk records" )
 	return session.runcode

@@ -16,12 +16,14 @@ func _description() -> String:
 
 func _setup() -> int:
 	_tree( _action_map( &"li_attack", KEY_A ) )
-	var parent:RefCounted = _record()
-	parent.set( &"input_map", _action_map( &"li_menu", KEY_M ) )
-	parent.set( &"active", false )
-	var child:RefCounted = _record()
-	child.set( &"input_map", _action_map( &"li_play", KEY_P ) )
-	parent.call( &"add_responder", child )
+	# The root is already on the tree, so this line builds the record the case will link.
+	var parent:Responder = Responder.new()
+	parent.input_map = _action_map( &"li_menu", KEY_M )
+	parent.active = false
+	# The root is already on the tree, so this line builds the record the case will link.
+	var child:Responder = Responder.new()
+	child.input_map = _action_map( &"li_play", KEY_P )
+	parent.add_responder( child )
 	tree.root.add_responder( parent )
 	await tree.until_rebuilt()
 	return OK

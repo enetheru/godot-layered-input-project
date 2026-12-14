@@ -3,7 +3,7 @@ extends "../fixture.gd"
 
 ## A record with only _input filled is on the input walk and off the unhandled walk.
 
-var _only:RefCounted
+var _only:Responder
 
 
 func _title() -> String:
@@ -19,13 +19,18 @@ func _description() -> String:
 
 func _setup() -> int:
 	_tree()
-	_only = _record()
-	_fill( _only, INPUT_SLOT )
+	# The root is already on the tree, so this line builds the record the case will link.
+	_only = Responder.new()
+	# A filled callback joins that walk, and the body stays empty because the case only reads membership.
+	_only._input = func( _ev:InputEvent ) -> void:
+		pass
 	tree.root.add_responder( _only )
 	return OK
 
 
 func _run_test() -> int:
-	_expect( tree, INPUT_WALK, [_only], "input front" )
-	_expect( tree, UNHANDLED_WALK, [], "unhandled skips input-only" )
+	var front:Array[Responder] = [_only]
+	var none:Array[Responder] = []
+	_expect_array( tree.input_walk, front, "input front" )
+	_expect_array( tree.unhandled_input_walk, none, "unhandled skips input-only" )
 	return session.runcode

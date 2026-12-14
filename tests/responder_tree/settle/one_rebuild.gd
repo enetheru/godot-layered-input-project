@@ -21,13 +21,14 @@ func _setup() -> int:
 
 func _run_test() -> int:
 	var hits:Array[int] = [0]
-	var on_rebuilt := func() -> void:
+	var on_rebuilt:Callable = func() -> void:
 		hits[0] += 1
 	var _bound:Error = tree.rebuild_finished.connect( on_rebuilt ) as Error
-	var child:RefCounted = _record()
-	child.set( &"input_map", _action_map( &"li_menu", KEY_M ) )
+	# The root is already on the tree, so this line builds the record the case will link.
+	var child:Responder = Responder.new()
+	child.input_map = _action_map( &"li_menu", KEY_M )
 	tree.root.add_responder( child )
-	tree.root.set( &"input_map", _action_map( &"li_attack", KEY_B ) )
+	tree.root.input_map = _action_map( &"li_attack", KEY_B )
 	await tree.until_rebuilt()
 
 	var table:CustomInputMap = tree.effective_map

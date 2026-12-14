@@ -22,8 +22,10 @@ func _setup() -> int:
 	var _attack:InputAction = _root_map.add_action( &"li_attack", 0.2, [_key( KEY_A )] )
 	var child_map:CustomInputMap = _placeholder_map( &"li_jump" )
 	_tree( _root_map )
-	var child:RefCounted = _record()
-	child.set( &"input_map", child_map )
+	# The root is already on the tree, so this line builds the record the case will link.
+	# The root is already on the tree, so this line builds the record the case will link.
+	var child:Responder = Responder.new()
+	child.input_map = child_map
 	tree.root.add_responder( child )
 	await tree.until_rebuilt()
 	return OK

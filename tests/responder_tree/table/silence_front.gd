@@ -3,7 +3,7 @@ extends "../fixture.gd"
 
 ## Turning the front child off returns jump to the root.
 
-var _child:RefCounted
+var _child:Responder
 
 
 func _title() -> String:
@@ -21,15 +21,16 @@ func _setup() -> int:
 	var root_map:CustomInputMap = _action_map( &"li_jump", KEY_J )
 	var child_map:CustomInputMap = _action_map( &"li_jump", KEY_K )
 	_tree( root_map )
-	_child = _record()
-	_child.set( &"input_map", child_map )
+	# The root is already on the tree, so this line builds the record the case will link.
+	_child = Responder.new()
+	_child.input_map = child_map
 	tree.root.add_responder( _child )
 	await tree.until_rebuilt()
 	return OK
 
 
 func _run_test() -> int:
-	_child.set( &"active", false )
+	_child.active = false
 	await tree.until_rebuilt()
 	var table:CustomInputMap = tree.effective_map
 	session.TEST_EQ( KEY_J, _keycode_of( table, &"li_jump" ), "root jump returns" )

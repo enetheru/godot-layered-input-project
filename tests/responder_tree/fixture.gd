@@ -2,39 +2,43 @@
 @abstract
 extends TR_Case
 
-## Records, walks, and the viewport host shared by the responder-tree cases.
+##[codeblock lang=text]
+##│ ___ _     _
+##│| __(_)_ _| |_ _  _ _ _ ___
+##│| _|| \ \ /  _| || | '_/ -_)
+##│|_| |_/_\_\\__|\_,_|_| \___|
+##╰──────────────────────────────
+##[/codeblock]Records, walks, and the viewport host shared by the responder-tree cases.
 
-const ResponderScript = preload( "res://addons/enetheru.layered-input/systems/responder.gd" )
-const ResponderTreeScript = preload( "res://addons/enetheru.layered-input/systems/responder_tree.gd" )
+const Responder = preload("uid://cjpmfrvsqx7jo")
+const ResponderTree = preload("uid://ddohfrk1tjl3q")
 
-const INPUT_WALK:StringName = &"input_walk"
-const SHORTCUT_WALK:StringName = &"shortcut_input_walk"
-const KEY_WALK:StringName = &"unhandled_key_input_walk"
-const UNHANDLED_WALK:StringName = &"unhandled_input_walk"
 
-const INPUT_SLOT:StringName = &"_input"
-const SHORTCUT_SLOT:StringName = &"_shortcut_input"
-const KEY_SLOT:StringName = &"_unhandled_key_input"
-const UNHANDLED_SLOT:StringName = &"_unhandled_input"
+# ██████  ██████   ██████  ██████  ███████ ██████  ████████ ██ ███████ ███████ #
+# ██   ██ ██   ██ ██    ██ ██   ██ ██      ██   ██    ██    ██ ██      ██      #
+# ██████  ██████  ██    ██ ██████  █████   ██████     ██    ██ █████   ███████ #
+# ██      ██   ██ ██    ██ ██      ██      ██   ██    ██    ██ ██           ██ #
+# ██      ██   ██  ██████  ██      ███████ ██   ██    ██    ██ ███████ ███████ #
+func                        ________PROPERTIES_______              ()->void:pass
 
 var _snapshot:CustomInputMap
-var _open:Array[ResponderTreeScript] = []
-var tree:ResponderTreeScript
+var _open:Array[ResponderTree] = []
+var tree:ResponderTree
 var host:SubViewport
 
 
-func _tree( map:CustomInputMap = null ) -> void:
-	if not is_instance_valid( _snapshot ):
-		_snapshot = CustomInputMap.engine_baseline()
-	tree = ResponderTreeScript.new( map )
-	_open.append( tree )
-
+#      ██████  ██    ██ ███████ ██████  ██████  ██ ██████  ███████ ███████     #
+#     ██    ██ ██    ██ ██      ██   ██ ██   ██ ██ ██   ██ ██      ██          #
+#     ██    ██ ██    ██ █████   ██████  ██████  ██ ██   ██ █████   ███████     #
+#     ██    ██  ██  ██  ██      ██   ██ ██   ██ ██ ██   ██ ██           ██     #
+#      ██████    ████   ███████ ██   ██ ██   ██ ██ ██████  ███████ ███████     #
+func                        ________OVERRIDES________              ()->void:pass
 
 func _cleanup() -> int:
 	if is_instance_valid( host ):
 		host.free()
 	host = null
-	for open_tree:ResponderTreeScript in _open:
+	for open_tree:ResponderTree in _open:
 		if is_instance_valid( open_tree ):
 			await open_tree.until_rebuilt()
 	_restore( _snapshot )
@@ -43,21 +47,35 @@ func _cleanup() -> int:
 	return OK
 
 
+#       ██ ███    ██ ████████ ███████ ██████  ███    ██  █████  ██             #
+#       ██ ████   ██    ██    ██      ██   ██ ████   ██ ██   ██ ██             #
+#       ██ ██ ██  ██    ██    █████   ██████  ██ ██  ██ ███████ ██             #
+#       ██ ██  ██ ██    ██    ██      ██   ██ ██  ██ ██ ██   ██ ██             #
+#       ██ ██   ████    ██    ███████ ██   ██ ██   ████ ██   ██ ███████        #
+func                        ________INTERNAL_________              ()->void:pass
+
+func _tree( map:CustomInputMap = null ) -> void:
+	if not is_instance_valid( _snapshot ):
+		_snapshot = CustomInputMap.engine_baseline()
+	tree = ResponderTree.new( map )
+	_open.append( tree )
+
+
 func _key( code:Key ) -> InputEventKey:
-	var event := InputEventKey.new()
+	var event:InputEventKey = InputEventKey.new()
 	event.keycode = code
 	event.pressed = true
 	return event
 
 
 func _action_map( action:StringName, code:Key ) -> CustomInputMap:
-	var map := CustomInputMap.new()
+	var map:CustomInputMap = CustomInputMap.new()
 	var _row:InputAction = map.add_action( action, 0.2, [_key( code )] )
 	return map
 
 
 func _placeholder_map( action:StringName ) -> CustomInputMap:
-	var map := CustomInputMap.new()
+	var map:CustomInputMap = CustomInputMap.new()
 	var _row:InputAction = map.add_action( action )
 	return map
 
@@ -90,12 +108,9 @@ func _engine_keycode( action:StringName ) -> Key:
 
 func _restore( snapshot:CustomInputMap ) -> void:
 	if is_instance_valid( InputManager ):
-		var live:Node = InputManager
-		var link:Object = live.get( &"tree" )
-		if link != null:
-			var root:Object = link.get( &"root" )
-			if root != null:
-				root.set( &"input_map", _InputManager.get_default_input_map() )
+		if InputManager.tree != null:
+			if InputManager.tree.root != null:
+				InputManager.tree.root.input_map = _InputManager.get_default_input_map()
 	if not is_instance_valid( snapshot ):
 		return
 	for action_name:StringName in InputMap.get_actions():
@@ -104,33 +119,17 @@ func _restore( snapshot:CustomInputMap ) -> void:
 	snapshot.apply_to_engine()
 
 
-func _record() -> RefCounted:
-	return ResponderScript.new()
+func _fill_all( record:Responder ) -> void:
+	# A filled callback joins that walk, and the body stays empty because the case only reads membership.
+	var quiet:Callable = func( _ev:InputEvent ) -> void:
+		pass
+	record._input = quiet
+	record._shortcut_input = quiet
+	record._unhandled_key_input = quiet
+	record._unhandled_input = quiet
 
 
-func _fill( record:Object, slot:StringName ) -> void:
-	record.set( slot, Callable( self, &"_noop" ) )
-
-
-func _fill_all( record:Object ) -> void:
-	for slot:StringName in [INPUT_SLOT, SHORTCUT_SLOT, KEY_SLOT, UNHANDLED_SLOT]:
-		_fill( record, slot )
-
-
-func _noop( _ev:InputEvent ) -> void:
-	pass
-
-
-func _children( record:Object ) -> Array:
-	return record.get( &"children" )
-
-
-func _expect( built:Object, prop:StringName, want:Array, desc:String ) -> void:
-	var got:Array = built.get( prop )
-	_expect_array( got, want, desc )
-
-
-func _expect_array( got:Array, want:Array, desc:String ) -> void:
+func _expect_array( got:Array[Responder], want:Array[Responder], desc:String ) -> void:
 	session.TEST_EQ( want.size(), got.size(), desc )
 	if got.size() != want.size():
 		return
@@ -139,14 +138,14 @@ func _expect_array( got:Array, want:Array, desc:String ) -> void:
 
 
 func _make_event() -> InputEvent:
-	var event := InputEventKey.new()
+	var event:InputEventKey = InputEventKey.new()
 	event.keycode = KEY_SPACE
 	event.pressed = true
 	return event
 
 
 func _make_host() -> void:
-	var made := SubViewport.new()
+	var made:SubViewport = SubViewport.new()
 	made.name = "LinkTreeHost"
 	made.disable_3d = true
 	made.size = Vector2i( 2, 2 )

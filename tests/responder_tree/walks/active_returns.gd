@@ -3,8 +3,8 @@ extends "../fixture.gd"
 
 ## Turning a filled record off removes it from every walk. Turning it on puts it in front again.
 
-var _root:Object
-var _child:RefCounted
+var _root:Responder
+var _child:Responder
 var _map:CustomInputMap
 
 
@@ -22,10 +22,11 @@ func _description() -> String:
 
 func _setup() -> int:
 	_tree()
-	_root = tree.get( &"root" )
-	_child = _record()
+	_root = tree.root
+	# The root is already on the tree, so this line builds the record the case will link.
+	_child = Responder.new()
 	_map = CustomInputMap.new()
-	_child.set( &"input_map", _map )
+	_child.input_map = _map
 	_fill_all( _root )
 	_fill_all( _child )
 	tree.root.add_responder( _child )
@@ -33,14 +34,20 @@ func _setup() -> int:
 
 
 func _run_test() -> int:
-	_child.set( &"active", false )
-	session.TEST_FALSE( _child.call( &"contributes_map" ), "inactive map" )
-	session.TEST_TRUE( _child.get( &"input_map" ) == _map, "map stays set" )
-	for prop:StringName in [INPUT_WALK, SHORTCUT_WALK, KEY_WALK, UNHANDLED_WALK]:
-		_expect( tree, prop, [_root], "inactive " + String( prop ) )
+	_child.active = false
+	session.TEST_FALSE( _child.contributes_map(), "inactive map" )
+	session.TEST_TRUE( _child.input_map == _map, "map stays set" )
+	var root_only:Array[Responder] = [_root]
+	_expect_array( tree.input_walk, root_only, "inactive input_walk" )
+	_expect_array( tree.shortcut_input_walk, root_only, "inactive shortcut_input_walk" )
+	_expect_array( tree.unhandled_key_input_walk, root_only, "inactive unhandled_key_input_walk" )
+	_expect_array( tree.unhandled_input_walk, root_only, "inactive unhandled_input_walk" )
 
-	_child.set( &"active", true )
-	session.TEST_TRUE( _child.call( &"contributes_map" ), "active map" )
-	for prop:StringName in [INPUT_WALK, SHORTCUT_WALK, KEY_WALK, UNHANDLED_WALK]:
-		_expect( tree, prop, [_child, _root], "active again " + String( prop ) )
+	_child.active = true
+	session.TEST_TRUE( _child.contributes_map(), "active map" )
+	var child_front:Array[Responder] = [_child, _root]
+	_expect_array( tree.input_walk, child_front, "active again input_walk" )
+	_expect_array( tree.shortcut_input_walk, child_front, "active again shortcut_input_walk" )
+	_expect_array( tree.unhandled_key_input_walk, child_front, "active again unhandled_key_input_walk" )
+	_expect_array( tree.unhandled_input_walk, child_front, "active again unhandled_input_walk" )
 	return session.runcode

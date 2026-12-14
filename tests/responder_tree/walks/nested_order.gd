@@ -3,10 +3,10 @@ extends "../fixture.gd"
 
 ## Play is in front of title, title is in front of UI, and UI is in front of the root.
 
-var _root:Object
-var _ui:RefCounted
-var _title_row:RefCounted
-var _play:RefCounted
+var _root:Responder
+var _ui:Responder
+var _title_row:Responder
+var _play:Responder
 
 
 func _title() -> String:
@@ -22,22 +22,26 @@ func _description() -> String:
 
 func _setup() -> int:
 	_tree()
-	_root = tree.get( &"root" )
-	_ui = _record()
-	_title_row = _record()
-	_play = _record()
-	for record:Object in [_root, _ui, _title_row, _play]:
+	_root = tree.root
+	# The root is already on the tree, so this line builds the record the case will link.
+	_ui = Responder.new()
+	# The root is already on the tree, so this line builds the record the case will link.
+	_title_row = Responder.new()
+	# The root is already on the tree, so this line builds the record the case will link.
+	_play = Responder.new()
+	var linked:Array[Responder] = [_root, _ui, _title_row, _play]
+	for record:Responder in linked:
 		_fill_all( record )
 	tree.root.add_responder( _ui )
-	_ui.call( &"add_responder", _title_row )
+	_ui.add_responder( _title_row )
 	tree.root.add_responder( _play )
 	return OK
 
 
 func _run_test() -> int:
-	var want:Array = [_play, _title_row, _ui, _root]
-	_expect( tree, INPUT_WALK, want, "nested input" )
-	_expect( tree, SHORTCUT_WALK, want, "nested shortcut" )
-	_expect( tree, KEY_WALK, want, "nested key" )
-	_expect( tree, UNHANDLED_WALK, want, "nested unhandled" )
+	var want:Array[Responder] = [_play, _title_row, _ui, _root]
+	_expect_array( tree.input_walk, want, "nested input" )
+	_expect_array( tree.shortcut_input_walk, want, "nested shortcut" )
+	_expect_array( tree.unhandled_key_input_walk, want, "nested key" )
+	_expect_array( tree.unhandled_input_walk, want, "nested unhandled" )
 	return session.runcode

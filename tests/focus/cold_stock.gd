@@ -8,7 +8,21 @@ func _title() -> String:
 
 
 func _description() -> String:
-	return "The first settle keeps every stock name and adds the one layer name."
+	return (
+			"[b]Cold fill.[/b] The run builds the tree with one layer map, "
+			+ "[code]li_focus_attack[/code] on [code]A[/code], and waits for the first rebuild. "
+			+ "The table starts empty, so that rebuild is a full compose. "
+			+ "The layer map replaces the default map on the root. "
+			+ "Each baseline name the layer left empty is filled in beside it, and those baseline rows keep the engine's event objects."
+			+ "[br][br]"
+			+ "[b]Why this case.[/b] The other focus cases wait for this settle in setup, then make one further edit. "
+			+ "This case is the settle itself. "
+			+ "A capture of the run is that first compose: the baseline rows and the one new layer row, written together."
+			+ "[br][br]"
+			+ "[b]Locked.[/b] The engine baseline holds more than one name. "
+			+ "The first of those names is still on the effective table, the layer key is [code]A[/code], "
+			+ "and the table is one row longer than the baseline."
+	)
 
 
 func _run_test() -> int:
