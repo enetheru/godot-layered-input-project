@@ -49,7 +49,7 @@ func _setup() -> int:
 		_names.append( action_name )
 		_dirty[action_name] = true
 	# The constructor queues a rebuild. The run is the publish, so that queue stays empty.
-	tree._want_rebuild = false
+	tree._rebuild_scheduled = false
 	tree._full = false
 	tree._patch_names.clear()
 	_drop_engine_names()

@@ -66,7 +66,7 @@ func _cleanup() -> int:
 		session.TEST_TRUE(
 				tree.effective_map.actions.has( Bench.first_name( Bench.FIRST_PREFIX ) ),
 				"large name" )
-	if tree != null and ( tree._want_rebuild or tree._rebuilding ):
+	if tree != null and ( tree._rebuild_scheduled or tree._rebuilding ):
 		await tree.until_rebuilt()
 	Bench.release( tree )
 	tree = null

@@ -59,7 +59,7 @@ func _cleanup() -> int:
 	if tree != null and _record != null:
 		session.TEST_EQ( Bench.TREE_LARGE + 1, tree.unhandled_input_walk.size(), "wide walk" )
 		session.TEST_TRUE( tree.unhandled_input_walk[0] == _record, "front" )
-	if tree != null and ( tree._want_rebuild or tree._rebuilding ):
+	if tree != null and ( tree._rebuild_scheduled or tree._rebuilding ):
 		await tree.until_rebuilt()
 	Bench.release( tree )
 	tree = null

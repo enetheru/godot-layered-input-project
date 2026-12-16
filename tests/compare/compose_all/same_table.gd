@@ -61,7 +61,7 @@ func _cleanup() -> int:
 func _fresh() -> ResponderTree:
 	var _baseline:CustomInputMap = CustomInputMap.engine_baseline()
 	var tree:ResponderTree = ResponderTree.new( Plan.layer_map() )
-	tree._want_rebuild = false
+	tree._rebuild_scheduled = false
 	tree.effective_map = CustomInputMap.new()
 	return tree
 

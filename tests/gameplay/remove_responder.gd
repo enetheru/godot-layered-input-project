@@ -67,7 +67,7 @@ class Remove extends TR_Case:
 
 
 	func _settle() -> void:
-		if tree != null and ( tree._want_rebuild or tree._rebuilding ):
+		if tree != null and ( tree._rebuild_scheduled or tree._rebuilding ):
 			await tree.until_rebuilt()
 
 

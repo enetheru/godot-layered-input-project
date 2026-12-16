@@ -75,7 +75,7 @@ func _cleanup() -> int:
 
 ## The constructor queues a rebuild. An idle flush of that queue would compose before the run.
 func _clear_queue() -> void:
-	tree._want_rebuild = false
+	tree._rebuild_scheduled = false
 	tree._full = false
 	tree._patch_names.clear()
 

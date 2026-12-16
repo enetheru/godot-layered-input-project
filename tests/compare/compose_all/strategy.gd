@@ -63,7 +63,7 @@ class Compose extends TR_Case:
 	func _setup() -> int:
 		_baseline = CustomInputMap.engine_baseline()
 		_tree = ResponderTree.new( Plan.layer_map() )
-		_tree._want_rebuild = false
+		_tree._rebuild_scheduled = false
 		_tree.effective_map = CustomInputMap.new()
 		match _imp:
 			Implementation.CHUNKED:

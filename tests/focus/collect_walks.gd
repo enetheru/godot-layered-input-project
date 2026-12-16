@@ -10,12 +10,12 @@ const ResponderTree = preload( "uid://ddohfrk1tjl3q" )
 const _WIDE:int = 64
 
 ## Slots the run collects. Built here so the run does not allocate the list.
-const _SLOTS:Array[StringName] = [
-	&"_input",
-	&"_shortcut_input",
-	&"_unhandled_key_input",
-	&"_unhandled_input",
-]
+const _SLOTS:Dictionary[StringName, bool] = {
+	&"_input":false,
+	&"_shortcut_input":false,
+	&"_unhandled_key_input":false,
+	&"_unhandled_input":false,
+}
 
 ## Tree whose walks are still empty at the start of the run.
 var tree:ResponderTree
@@ -55,7 +55,7 @@ func _setup() -> int:
 		tree.root.children.append( record )
 		record._tree = tree
 	# The constructor queues a map rebuild. The run is the collect, so that queue stays empty.
-	tree._want_rebuild = false
+	tree._rebuild_scheduled = false
 	tree._full = false
 	tree._patch_names.clear()
 	return OK
