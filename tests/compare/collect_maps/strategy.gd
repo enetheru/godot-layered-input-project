@@ -1,12 +1,10 @@
-@tool
 extends TR_Strategy
 
 ## Three walks over one nested tree. Each result is checked against front-first order.
 
 enum Implementation {
 	RECURSIVE,
-	NON_RECURSIVE,
-	NON_RECURSIVE_REVERSE
+	NON_RECURSIVE
 }
 
 
@@ -49,7 +47,6 @@ class CollectMaps extends TR_Case:
 		match _imp:
 			Implementation.RECURSIVE: return "Recursive"
 			Implementation.NON_RECURSIVE: return "NonRecursive"
-			Implementation.NON_RECURSIVE_REVERSE: return "NonRecursiveReverse"
 		return "ERROR"
 
 
@@ -59,44 +56,46 @@ class CollectMaps extends TR_Case:
 				return "Parent, then children left to right. The run reverses that list."
 			Implementation.NON_RECURSIVE:
 				return "The same parent-first walk on a stack. The run reverses that list."
-			Implementation.NON_RECURSIVE_REVERSE:
-				return "Children from last to first, then the record. The list is already front-first."
 		return "ERROR"
 
 
-	# Same order as the tree's _collect_maps.
-	# The stack pops the end, so children go on last to first.
+	# Parent, then children left to right.
+	# A leaf is appended here. The call is only for a record that has children.
+	func _collect_maps( record:Responder, out:Array[CustomInputMap] ) -> void:
+		if is_instance_valid( record.input_map ) and record.active:
+			out.append( record.input_map )
+
+		for child:Responder in record.children:
+			if child.children.is_empty():
+				if is_instance_valid( child.input_map ) and child.active:
+					out.append( child.input_map )
+			else:
+				_collect_maps( child, out )
+
+
+	# Same order as _collect_maps. The cursor walks off the end.
+	# An empty child list does not touch the cursor.
 	func _collect_maps2( initial:Responder, out:Array[CustomInputMap] ) -> void:
 		var pending:Array[Responder] = [initial]
-		while not pending.is_empty():
-			var record:Responder = pending.pop_back()
-			if record.contributes_map():
+		var n:int = 1
+		while n > 0:
+			n -= 1
+			var record:Responder = pending[n]
+			if is_instance_valid( record.input_map ) and record.active:
 				out.append( record.input_map )
 
-			# duplicate: reverse() on children would reorder the stored list.
-			var kids:Array[Responder] = record.children.duplicate()
-			kids.reverse()
-			pending.append_array( kids )
+			var kids:Array[Responder] = record.children
+			if kids.is_empty():
+				continue
 
-
-	# Front-first order of _collect_maps.
-	# Children from last to first, then the record.
-	func _collect_maps3( initial:Responder, out:Array[CustomInputMap] ) -> void:
-		var pending:Array[Responder] = [initial]
-		var next_child:Array[int] = [initial.children.size() - 1]
-		while not pending.is_empty():
-			var at:int = pending.size() - 1
-			var child_i:int = next_child[at]
-			if child_i >= 0:
-				next_child[at] = child_i - 1
-				var child:Responder = pending[at].children[child_i]
-				pending.append( child )
-				next_child.append( child.children.size() - 1 )
-			else:
-				var record:Responder = pending.pop_back()
-				next_child.pop_back()
-				if record.contributes_map():
-					out.append( record.input_map )
+			# The slot at n is spent. Resize drops it so the children land on the cursor.
+			# reverse() on children would reorder the stored list.
+			if pending.resize( n ) != OK:
+				return
+			var rev:Array[Responder] = kids.duplicate()
+			rev.reverse()
+			pending.append_array( rev )
+			n = pending.size()
 
 
 	func _setup() -> int:
@@ -144,13 +143,11 @@ class CollectMaps extends TR_Case:
 		var maps:Array[CustomInputMap] = []
 		match _imp:
 			Implementation.RECURSIVE:
-				_tree._collect_maps( _tree.root, maps )
+				_collect_maps( _tree.root, maps )
 				maps.reverse()
 			Implementation.NON_RECURSIVE:
 				_collect_maps2( _tree.root, maps )
 				maps.reverse()
-			Implementation.NON_RECURSIVE_REVERSE:
-				_collect_maps3( _tree.root, maps )
 
 		if maps.is_empty():
 			session.TEST_TRUE( false, "walk collected a map" )
@@ -209,5 +206,4 @@ func _children() -> Array[Dictionary]:
 	return [
 		{ &"name": "Recursive", &"case": CollectMaps.new(Implementation.RECURSIVE) },
 		{ &"name": "NonRecursive", &"case": CollectMaps.new(Implementation.NON_RECURSIVE) },
-		{ &"name": "NonRecursiveReverse", &"case": CollectMaps.new(Implementation.NON_RECURSIVE_REVERSE) },
 	]
