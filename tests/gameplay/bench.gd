@@ -9,6 +9,7 @@ const Responder = preload( "uid://cjpmfrvsqx7jo" )
 const ResponderTree = preload( "uid://ddohfrk1tjl3q" )
 
 enum Size { SMALL, MED, LARGE }
+enum Depth { SMALL, MED, LARGE }
 enum Place { ROOT, MID, LEAF }
 
 ## Actions on a small, medium, or large map.

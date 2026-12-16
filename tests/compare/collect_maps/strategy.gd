@@ -2,6 +2,8 @@ extends TR_Strategy
 
 ## Three walks over one nested tree. Each result is checked against front-first order.
 
+const Bench = preload("uid://bwc7mfv3ddgx7")
+
 enum Implementation {
 	RECURSIVE,
 	NON_RECURSIVE
@@ -17,7 +19,8 @@ class CollectMaps extends TR_Case:
 
 	const _PREFIX:String = "li_collect_"
 
-	var _size:Bench.Size
+	var _size:int
+	var _depth:int
 	var _tree:ResponderTree
 	var _width:int = 0
 	var _imp:Implementation
@@ -34,9 +37,10 @@ class CollectMaps extends TR_Case:
 	var _menu:Responder
 
 
-	func _init( imp:Implementation ) -> void:
+	func _init( imp:Implementation, size:int, depth:int ) -> void:
 		_imp = imp
-		_size = Bench.Size.LARGE
+		_size = size
+		_depth = depth
 
 
 	static func _features() -> int:
@@ -66,6 +70,7 @@ class CollectMaps extends TR_Case:
 			out.append( record.input_map )
 
 		for child:Responder in record.children:
+			# avoid a recursive call if the child has no children.
 			if child.children.is_empty():
 				if is_instance_valid( child.input_map ) and child.active:
 					out.append( child.input_map )
@@ -122,11 +127,15 @@ class CollectMaps extends TR_Case:
 		_silent.add_responder( _nested )
 		_tree.root.add_responder( _silent )
 
+		# Each wide slot is a chain of _depth records.
 		for _filler:int in _width:
-			var record:Responder = Responder.new()
-			record.input_map = Bench.make_map( "%s%d" % [_PREFIX, born], 1 )
-			born += 1
-			_tree.root.add_responder( record )
+			var parent:Responder = _tree.root
+			for _level:int in _depth:
+				var record:Responder = Responder.new()
+				record.input_map = Bench.make_map( "%s%d" % [_PREFIX, born], 1 )
+				born += 1
+				parent.add_responder( record )
+				parent = record
 
 		_menu = Responder.new()
 		_menu.input_map = Bench.make_map( "%s%d" % [_PREFIX, born], 1 )
@@ -165,7 +174,7 @@ class CollectMaps extends TR_Case:
 		session.TEST_TRUE(
 				title_at >= 0 and ui_at >= 0 and title_at < ui_at,
 				"child is in front of its parent" )
-		session.TEST_EQ( _width + 5, maps.size(), "every contributor" )
+		session.TEST_EQ( _width * _depth + 5, maps.size(), "every contributor" )
 		return OK
 
 
@@ -204,6 +213,6 @@ static func _features() -> int:
 
 func _children() -> Array[Dictionary]:
 	return [
-		{ &"name": "Recursive", &"case": CollectMaps.new(Implementation.RECURSIVE) },
-		{ &"name": "NonRecursive", &"case": CollectMaps.new(Implementation.NON_RECURSIVE) },
+		{ &"name": "Recursive", &"case": CollectMaps.new(Implementation.RECURSIVE, Bench.Size.LARGE, Bench.TREE_MED) },
+		{ &"name": "NonRecursive", &"case": CollectMaps.new(Implementation.NON_RECURSIVE, Bench.Size.LARGE, Bench.TREE_MED) },
 	]
