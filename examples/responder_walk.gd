@@ -17,7 +17,7 @@ func _register_benchmarks() -> void:
 					.Unit( Types.TimeUnit.kMillisecond )
 					.UseRealTime()
 					.MinTime( 0.25 ),
-			"One dispatch_input through records that fill _input and carry no map.",
+			"One dispatch through records that fill _input and carry no map.",
 			{&"n": "responder count"} )
 	for n:int in Fixture.WALK_SIZES:
 		walk = walk.Arg( n )

@@ -62,8 +62,8 @@ test_runner/python_exe="C:\\Users\\nicho\\AppData\\Local\\Programs\\Python\\Pyth
 test_runner/tracy_pad_s=0.07147642040984499
 test_runner/tracy_pad_samples=32
 test_runner/tree_folded=PackedStringArray()
-test_runner/split_offset=362
-test_runner/Logging/lvl=0
+test_runner/split_offset=211
+test_runner/Logging/lvl=127
 test_runner/Discovery/cases_dirs=PackedStringArray("res://tests/")
 test_runner/Hooks/hook_dirs=PackedStringArray("res://addons/enetheru.test-runner/runner/hooks")
 test_runner/Play/Templates/debug="C:/Godot/Projects/Enetheru.layered-input-project/godot.windows.template_debug.x86_64.llvm.tracy.exe"
@@ -78,7 +78,7 @@ test_runner/hooks/tracy/Tracy/Timing/=3.0
 test_runner/hooks/tracy/Tracy/Record/=8191
 test_runner/Discovery/hook_dirs=PackedStringArray("res://addons/enetheru.test-runner/hooks")
 test_runner/hooks/tracy/Tracy/Capture/crop=true
-test_runner/Dock/run_kinds=PackedInt32Array(0, 3)
+test_runner/Dock/run_kinds=PackedInt32Array(3)
 
 [rendering]
 

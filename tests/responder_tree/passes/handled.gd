@@ -41,7 +41,7 @@ func _run_test() -> int:
 	root._unhandled_input = func( _ev:InputEvent ) -> void:
 		back_hits[0] += 1
 	tree.root.add_responder( front )
-	tree.dispatch_unhandled_input( viewport, _make_event() )
+	tree.dispatch(&"_unhandled_input", viewport, _make_event() )
 
 	session.TEST_EQ( 1, front_hits[0], "handled front" )
 	session.TEST_EQ( 0, back_hits[0], "handled back" )

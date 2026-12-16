@@ -1,7 +1,7 @@
 @tool
 extends EditorScript
 
-## BM_ResponderTreeRebuild times one [code]_rebuild_input_map[/code] on a tree that is
+## BM_ResponderTreeRebuild times one [code]_rebuild[/code] on a tree that is
 ## already built. Each record contributes one action. That call composes the
 ## table again. An unchanged row stays, and the engine write follows the rows
 ## that changed.

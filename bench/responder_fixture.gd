@@ -156,7 +156,7 @@ class TreeFixture:
 				var record:Responder = Responder.new()
 				record.input_map = _layer_map( i )
 				root.add_responder( record )
-			created._rebuild_input_map()
+			created._rebuild()
 		else:
 			var input_call:Callable = Callable( LayerCall, &"on_input" )
 			for _i:int in count:
@@ -192,7 +192,7 @@ static func BM_ResponderTreeRebuild( state:State ) -> void:
 		fx.free_tree()
 		return
 	for _i in state:
-		fx.responder_tree._rebuild_input_map()
+		fx.responder_tree._rebuild()
 	fx.free_tree()
 
 
@@ -210,7 +210,7 @@ static func BM_ResponderTreeWalk( state:State ) -> void:
 	event.keycode = KEY_SPACE
 	event.pressed = true
 	LayerCall.visits = 0
-	fx.responder_tree.dispatch_input( fx.host, event )
+	fx.responder_tree.dispatch(&"_input", fx.host, event )
 	if LayerCall.visits != count:
 		state.SkipWithError( "dispatch visited %d of %d" % [LayerCall.visits, count] )
 		fx.free_tree()
@@ -218,5 +218,5 @@ static func BM_ResponderTreeWalk( state:State ) -> void:
 
 	LayerCall.visits = 0
 	for _i in state:
-		fx.responder_tree.dispatch_input( fx.host, event )
+		fx.responder_tree.dispatch(&"_input", fx.host, event )
 	fx.free_tree()

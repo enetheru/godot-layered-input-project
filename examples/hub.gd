@@ -18,7 +18,7 @@ const EXAMPLES:Array[Dictionary] = [
 			&"blurb": "Warm full compose. Each record contributes one action."},
 	{&"title": "Responder walk",
 			&"path": "res://examples/responder_walk.tscn",
-			&"blurb": "One dispatch_input. Every record runs."},
+			&"blurb": "One dispatch. Every record runs."},
 ]
 
 

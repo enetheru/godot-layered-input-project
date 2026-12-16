@@ -1,7 +1,7 @@
 @tool
 extends EditorScript
 
-## BM_ResponderTreeWalk times one [code]dispatch_input[/code] of a key through N
+## BM_ResponderTreeWalk times one [code]dispatch[/code] of a key through N
 ## records. None of them mark the viewport handled, so the pass calls every
 ## captured callable. Those records carry no map, so the timed pass is the
 ## dispatch. The tree is built before the timed loop.

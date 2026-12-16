@@ -44,7 +44,7 @@ class Existing extends RefCounted:
 
 				claimed[action_name] = true
 				var layer_row:InputAction = layer.actions[action_name]
-				if tree.effective_map.project_action( action_name,
+				if tree.effective_map.resolve_action( action_name,
 							layer_row, share, filling ):
 					dirty[action_name] = true
 
@@ -55,7 +55,7 @@ class Existing extends RefCounted:
 
 			claimed[action_name] = true
 			var baseline_row:InputAction = baseline.actions[action_name]
-			if tree.effective_map.project_action( action_name,
+			if tree.effective_map.resolve_action( action_name,
 						baseline_row, true, filling ):
 				dirty[action_name] = true
 
@@ -131,7 +131,7 @@ class Worker extends RefCounted:
 
 				claimed[action_name] = true
 				var layer_row:InputAction = layer.actions[action_name]
-				if tree.effective_map.project_action( action_name,
+				if tree.effective_map.resolve_action( action_name,
 							layer_row, share, filling ):
 					dirty[action_name] = true
 
@@ -142,7 +142,7 @@ class Worker extends RefCounted:
 
 			claimed[action_name] = true
 			var baseline_row:InputAction = baseline.actions[action_name]
-			if tree.effective_map.project_action( action_name,
+			if tree.effective_map.resolve_action( action_name,
 						baseline_row, true, filling ):
 				dirty[action_name] = true
 
@@ -295,7 +295,7 @@ class Chunked extends RefCounted:
 
 					_claimed[action_name] = true
 					var row:InputAction = _source.actions[action_name]
-					if _tree.effective_map.project_action(
+					if _tree.effective_map.resolve_action(
 							action_name, row, _share, _filling ):
 						_dirty[action_name] = true
 

@@ -51,12 +51,12 @@ func _run_test() -> int:
 		root._unhandled_input = replacement
 	tree.root.add_responder( front )
 
-	tree.dispatch_unhandled_input( viewport, _make_event() )
+	tree.dispatch(&"_unhandled_input", viewport, _make_event() )
 	session.TEST_EQ( 0, added_hits[0], "mid-pass added" )
 	session.TEST_EQ( 1, original_hits[0], "mid-pass original" )
 	session.TEST_EQ( 0, replacement_hits[0], "mid-pass replacement" )
 
-	tree.dispatch_unhandled_input( viewport, _make_event() )
+	tree.dispatch(&"_unhandled_input", viewport, _make_event() )
 	session.TEST_EQ( 1, added_hits[0], "second pass added" )
 	session.TEST_EQ( 1, original_hits[0], "second pass original" )
 	session.TEST_EQ( 1, replacement_hits[0], "second pass replacement" )
