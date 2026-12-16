@@ -16,6 +16,9 @@ class Hide extends TR_Case:
 	var tree:ResponderTree
 	var _record:Responder
 
+	static func _features() -> int:
+		return Flags.NEEDS_TREE | Flags.NEEDS_WINDOW
+
 
 	func _init( size:Bench.Size ) -> void:
 		_size = size

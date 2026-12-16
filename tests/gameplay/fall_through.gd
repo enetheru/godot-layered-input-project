@@ -19,13 +19,12 @@ class Fall extends TR_Case:
 	var _hits:Array[int] = [0]
 	var _width:int = 0
 
+	static func _features() -> int:
+		return Flags.NEEDS_TREE | Flags.NEEDS_WINDOW
+
 
 	func _init( size:Bench.Size ) -> void:
 		_size = size
-
-
-	static func _features() -> int:
-		return Flags.NEEDS_TREE
 
 
 	func _title() -> String:

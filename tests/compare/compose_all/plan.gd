@@ -113,8 +113,8 @@ class Worker extends RefCounted:
 
 
 	func _work(
-			tree:ResponderTree,
-			dirty:Dictionary[StringName, bool] ) -> void:
+				tree:ResponderTree,
+				dirty:Dictionary[StringName, bool] ) -> void:
 		var claimed:Dictionary[StringName, bool] = {}
 		var filling:bool = tree.effective_map.actions.is_empty()
 		var layers:Array[CustomInputMap] = []

@@ -16,6 +16,9 @@ var _record:Responder
 ## Result of moving the new map to index 0. [constant OK] means the insert landed.
 var _placed:Error = OK
 
+static func _features() -> int:
+	return Flags.NEEDS_TREE | Flags.NEEDS_WINDOW
+
 
 func _title() -> String:
 	return "Add large first"

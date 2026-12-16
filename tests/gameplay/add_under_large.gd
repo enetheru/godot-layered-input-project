@@ -13,6 +13,9 @@ var tree:ResponderTree
 ## Listener the run links.
 var _record:Responder
 
+static func _features() -> int:
+		return Flags.NEEDS_TREE | Flags.NEEDS_WINDOW
+
 
 func _title() -> String:
 	return "Add under large"

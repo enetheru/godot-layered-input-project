@@ -18,6 +18,9 @@ class Modify extends TR_Case:
 	var _leaf:Responder
 	var _key_b:InputEventKey
 
+	static func _features() -> int:
+		return Flags.NEEDS_TREE | Flags.NEEDS_WINDOW
+
 
 	func _init( place:Bench.Place ) -> void:
 		_place = place
